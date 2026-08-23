@@ -306,7 +306,7 @@ export namespace Engine {
     }
 
     export const removeBullet = (index: number): void => {
-        listBullets = listBullets.splice(index, 1);
+        listBullets.splice(index, 1);
     }
 
     export const getBoxList = (): BuildingPlace[] => {

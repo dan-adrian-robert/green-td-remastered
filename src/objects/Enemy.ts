@@ -83,9 +83,16 @@ export class Enemy extends Sprite {
 		this.bounty = getEnemyBounty(this.enemyType);
 		this.dmg = getEnemyDamange(this.enemyType) * dmgMultiplier;
 		this.dieSound = dieSound;
+		this.healCD = 0;
 
 		this.lastEffectTick = performance.now();
 		this.activeEffects = {
+			[BULLET_EFFECT.NONE] : {
+				duration: 0,
+				damage: 0,
+				slow: 0,
+				stun: 0
+			},
 			[BULLET_EFFECT.BURN] : {
 				duration: 0,
 				damage: 0,
@@ -105,18 +112,6 @@ export class Enemy extends Sprite {
 				stun: 0
 			},
 			[BULLET_EFFECT.POISON] : {
-				duration: 0,
-				damage: 0,
-				slow: 0,
-				stun: 0
-			},
-			[BULLET_EFFECT.BURN] : {
-				duration: 0,
-				damage: 0,
-				slow: 0,
-				stun: 0
-			},
-			[BULLET_EFFECT.NONE] : {
 				duration: 0,
 				damage: 0,
 				slow: 0,
@@ -149,8 +144,9 @@ export class Enemy extends Sprite {
 	}
 
 	getTotalSlow(): number {
-		return 0;
-		// return this.activeEffects.SLOW.slow + this.activeEffects.STUN.stun + this.activeEffects.POISON.slow
+		return this.activeEffects[BULLET_EFFECT.SLOW].slow
+			+ this.activeEffects[BULLET_EFFECT.STUN].stun
+			+ this.activeEffects[BULLET_EFFECT.POISON].slow;
 	}
 
 	render () {
@@ -214,8 +210,6 @@ export class Enemy extends Sprite {
 
 			switch (effect) {
 				case(BULLET_EFFECT.NONE):
-					this.activeEffects.BURN.duration = duration;
-					this.activeEffects.BURN.damage = damage;
 					break;
 				case(BULLET_EFFECT.BURN):
 					this.activeEffects.BURN.duration  = duration;

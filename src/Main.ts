@@ -113,6 +113,24 @@ const runGameOverLoop = (): void => {
     Engine.setStaticLevels([]);
 }
 
-export const setGameLoop = () => {
-    setInterval(gameLoop, 2000/FPS);
-}
+const FRAME_INTERVAL = 1000 / FPS;
+let lastTimestamp = 0;
+let rafHandle = 0;
+
+const loop = (timestamp: number): void => {
+    rafHandle = requestAnimationFrame(loop);
+
+    if (timestamp - lastTimestamp < FRAME_INTERVAL) {
+        return;
+    }
+    lastTimestamp = timestamp;
+    gameLoop();
+};
+
+export const setGameLoop = (): void => {
+    rafHandle = requestAnimationFrame(loop);
+};
+
+export const stopGameLoop = (): void => {
+    cancelAnimationFrame(rafHandle);
+};

@@ -35,6 +35,6 @@ export const DIFFICULTY_MULTIPLIER = {
 
 export const LEVEL_SYSTEM_CONFIG = {
     spawnPerSecond : 1,
-    secondsBeforeSpawning : 1,
-    secondsBetweenLevels : 1,
+    secondsBeforeSpawning : 2,
+    secondsBetweenLevels : 2,
 }

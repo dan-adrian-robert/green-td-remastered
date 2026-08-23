@@ -21,7 +21,7 @@ export const collideBulletsEnemies = () => {
 	const listBullets = Engine.getBulletList();
 
 	for (let i = 0; i < listEnemy.length; i++) {
-		for (let j = 0; j < listBullets.length; j++) {
+		for (let j = listBullets.length - 1; j >= 0; j--) {
 				const ex = listEnemy[i].px + listEnemy[i].sizeX / 2;
 				const ey = listEnemy[i].py + listEnemy[i].sizeY / 2;
 
@@ -38,10 +38,11 @@ export const collideBulletsEnemies = () => {
 
 						// add bullet de-buff
 						listEnemy[i].addEffect({effect: listBullets[j].effect,
-													duration: listBullets[j].effectDuration,
-													damage: listBullets[j].dmg,
-												});
+												duration: listBullets[j].effectDuration,
+												damage: listBullets[j].dmg,
+											});
 						listBullets.splice(j,1);
+						break;
 				}
 		}
 	}
@@ -52,7 +53,7 @@ export const collideAlliesEnemies = () => {
 	const listAlly = Engine.getAllyList();
 
  	for (let i = 0; i < listEnemy.length; i++) {
- 		for (let j = 0; j < listAlly.length; j++) {
+ 		for (let j = listAlly.length - 1; j >= 0; j--) {
  				const ex = listEnemy[i].px + listEnemy[i].sizeX / 2;
  				const ey = listEnemy[i].py + listEnemy[i].sizeY / 2;
 
@@ -107,7 +108,7 @@ const listTraps = Engine.getAllyList();
 
 export const checkIfAllyOnFinalCp = (): void => {
 	const listAlly = Engine.getAllyList();
-	for (let i = 0; i < listAlly.length; i++) {
+	for (let i = listAlly.length - 1; i >= 0; i--) {
 		if (listAlly[i].px < 20) {
 			listAlly.splice(i, 1);
 		}
@@ -117,7 +118,7 @@ export const checkIfAllyOnFinalCp = (): void => {
 export const eraseEnemies = (): void => {
 	const listEnemy = Engine.getEnemyList();
 
-	for (let i = 0; i < listEnemy.length; i++) {
+	for (let i = listEnemy.length - 1; i >= 0; i--) {
 		if (listEnemy[i].hp.value <= 0) {
 			listEnemy[i].applySoundLogic();
 			Engine.addMoney(listEnemy[i].bounty);
@@ -129,7 +130,7 @@ export const eraseEnemies = (): void => {
 export const eraseTraps = () => {
 	const listTraps = Engine.getTrapList();
 
-	for(let i = 0; i < listTraps.length; i++) {
+	for(let i = listTraps.length - 1; i >= 0; i--) {
 		if(listTraps[i].enemies.length === listTraps[i].numberOfEnemies) {
 			listTraps.splice(i,1);
 		}
@@ -139,7 +140,7 @@ export const eraseTraps = () => {
 export const eraseAllies = () => {
 	const listAlly = Engine.getAllyList();
 
-	for(let i = 0; i < listAlly.length; i++) {
+	for(let i = listAlly.length - 1; i >= 0; i--) {
 		if(listAlly[i].hp <= 0) {
 			listAlly.splice(i, 1);
 		}
@@ -156,7 +157,7 @@ export const collideEnemiesBase = () => {
 	const by = baseCp.y + baseCp.size/2;
 
 	const listEnemy: Enemy[] = Engine.getEnemyList();
-	for (let i = 0; i < listEnemy.length; i++) {
+	for (let i = listEnemy.length - 1; i >= 0; i--) {
 		const ex = listEnemy[i].px + listEnemy[i].sizeX / 2;
 		const ey = listEnemy[i].py + listEnemy[i].sizeY / 2;
 

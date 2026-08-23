@@ -48,12 +48,12 @@ export class LevelSystem {
 		this.activeLevel = 0;
 
 		const level = this.getActiveLevel();
-		this.enemyTypes = level.enemyList;
-		this.spawnPointsIndexes = level.spawnPoints;
+		this.enemyTypes = [...level.enemyList];
+		this.spawnPointsIndexes = [...level.spawnPoints];
 	}
 
 	getActiveLevel(): Level {
-		return this.levels[this.activeLevel];
+		return this.levels[Math.min(this.activeLevel, this.levels.length - 1)];
 	}
 
 	spawnEnemyInLevel(): void {
@@ -71,12 +71,11 @@ export class LevelSystem {
 	};
 
 	addNewLevel(): void {
-		const level: Level = this.getActiveLevel();
-
 		if (this.levels.length > 0) {
-			this.activeLevel += 1;
-			this.enemyTypes = level.enemyList;
-			this.spawnPointsIndexes = level.spawnPoints;
+			this.activeLevel = Math.min(this.activeLevel + 1, this.levels.length - 1);
+			const level = this.getActiveLevel();
+			this.enemyTypes = [...level.enemyList];
+			this.spawnPointsIndexes = [...level.spawnPoints];
 		}
 	};
 
