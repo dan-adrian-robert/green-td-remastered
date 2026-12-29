@@ -21,7 +21,7 @@ export class BulletSystem {
     }
 
     removeBullets(list: Bullet[], width: number, height: number): Bullet[] {
-        for (let i = 0; i < list.length; i++) {
+        for (let i = list.length - 1; i >= 0; i--) {
             const rx = Math.pow(list[i].px - list[i].centerX, 2);
             const ry = Math.pow(list[i].py - list[i].centerY, 2);
             if (list[i].py > height || list[i].py < 0 ||

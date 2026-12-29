@@ -1,4 +1,4 @@
-import {TRAP_CONFIG, TRAP_METADATA, TRAP_TYPE} from "../types/types";
+import {BULLET_EFFECT, TRAP_CONFIG, TRAP_METADATA, TRAP_TYPE} from "../types/types";
 import {FOLDER_PATHS, GAME_ASSET_FORMAT} from "../types/imageTypes";
 
 export const TrapTypes: TRAP_CONFIG = {
@@ -7,7 +7,7 @@ export const TrapTypes: TRAP_CONFIG = {
         damage: 10,
         numberOfEnemies: 3,
         range: 20,
-        effect: "burn",
+        effect: BULLET_EFFECT.BURN,
         timeEffect: 5,
         state : "active",
         imageHeight: 100,
@@ -23,7 +23,7 @@ export const TrapTypes: TRAP_CONFIG = {
         damage: 20,
         numberOfEnemies: 1,
         range: 50,
-        effect: "none",
+        effect: BULLET_EFFECT.NONE,
         timeEffect: 1,
         state : "off",
         imageHeight: 500,
@@ -39,7 +39,7 @@ export const TrapTypes: TRAP_CONFIG = {
         damage: 15,
         numberOfEnemies: 6,
         range: 25,
-        effect: "slow",
+        effect: BULLET_EFFECT.SLOW,
         timeEffect: 10,
         state : "active",
         imageHeight: 100,
@@ -55,7 +55,7 @@ export const TrapTypes: TRAP_CONFIG = {
         damage: 10,
         numberOfEnemies: 3,
         range: 20,
-        effect: "poison",
+        effect: BULLET_EFFECT.POISON,
         timeEffect: 10,
         state : "active",
         imageHeight: 100,

@@ -47,5 +47,7 @@ export const getBulletImage = (bulletType: BULLET_TYPE): any => {
             return Engine.getImageMap()[FOLDER_PATHS.BULLETS].poisonOrb;
         case BULLET_TYPE.FROST:
             return Engine.getImageMap()[FOLDER_PATHS.BULLETS].frostOrb;
+        default:
+            return Engine.getImageMap()[FOLDER_PATHS.BULLETS].cannonball;
     }
 }

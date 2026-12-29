@@ -58,9 +58,9 @@ export class Enemy extends Sprite {
 			case MOB_TYPE.mage:
 				this.image = Engine.getImageMap().MOBS.mage;
 				break
-			case MOB_TYPE.orcRider:
-				this.image = Engine.getImageMap().MOBS.ogre;
-				break
+		case MOB_TYPE.orcRider:
+			this.image = Engine.getImageMap().MOBS.rider;
+			break
 			case MOB_TYPE.gryphon:
 				this.image = Engine.getImageMap().MOBS.grifon;
 				break

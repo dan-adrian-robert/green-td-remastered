@@ -38,9 +38,7 @@ export const upgradeSelectedTower = (mousePos: any) => {
 }
 
 export const buildSelectedTower = (mousePos: any) => {
-    // const size = Engine.getBuildSystem().buildCollisionBox.length;
     const l = Engine.getBuildSystem().buildCollisionBox;
-    console.log(l);
 
     for (let i = 0 ; i < 4; i++) {
         if (mouseInsideObject(mousePos, l[i].x, l[i].y, l[i].size, l[i].size )) {
@@ -92,14 +90,12 @@ export const displaySelectedObject = (mousePos: MousePosition): void => {
         const {px, py, sizeX, sizeY} = boxList[i];
 
         if (mouseInsideObject(mousePos, px, py, sizeX, sizeY)) {
-            console.log('inside');
             Engine.getBuildSystem().updatePozition(Engine.getBoxList()[i], i);
             Engine.getGameStateSystem().buildMode = true;
         }
     }
 
     const listTowers = Engine.getTowerList();
-    console.log(listTowers);
     //Tower clicks
     for (let i = 0; i < listTowers.length; i++) {
         const x = listTowers[i].px;
@@ -122,8 +118,7 @@ export const applyButtonFunctionality = (index: number) => {
                 break;
 
             case 1:
-                // TODO CHANGE THIS
-                // Engine.getGameState().setDifficultyState();
+                Engine.getGameStateSystem().setDifficultyStat();
                 break;
         }
     } else if (Engine.getGameStateSystem().isSetDifficulty()) {

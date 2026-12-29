@@ -57,7 +57,9 @@ export class Tower extends Sprite {
 		this.rangeImage = new Image(230,230);
 		this.rangeImage.src = ('images/ui/range.png');
 
-		this.fireSound = Engine.getSoundMap()[SOUND_FOLDER_PATHS.TOWERS].towerShoot;
+		const sharedSound = Engine.getSoundMap()[SOUND_FOLDER_PATHS.TOWERS].towerShoot;
+		this.fireSound = new Audio(sharedSound.src);
+		this.fireSound.volume = sharedSound.volume;
 
 		this.upgradeTypes = [
 			{type: UPGRADE_TYPE.RANGE, price: 25, cost:17, value: 10, lvl:1, maxLvl:10},

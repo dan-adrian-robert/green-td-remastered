@@ -20,7 +20,7 @@ import {FOLDER_PATHS} from "../types/imageTypes";
 import {Coin} from "../objects/Coin";
 import {GameTypes, MOB_TYPE, SPELL_SOUNDS} from "../types/types";
 import {BulletSystem} from "../systems/BulletSystem";
-import {GAME_SOUND_FORMAT} from "../types/SoundTypes";
+import {GAME_SOUND_FORMAT, SOUND_FOLDER_PATHS} from "../types/SoundTypes";
 import {buildSoundMap} from "../Sounds";
 import {BUILDING_PLACE_CONFIG} from "../config/BuildPlaces";
 import {CHECK_POINTS} from "../config/CheckPoint";
@@ -36,6 +36,8 @@ export const setupGame = (): void => {
 
     const soundMap: GAME_SOUND_FORMAT = buildSoundMap();
     Engine.setSoundMap(soundMap);
+    Engine.getGameStateSystem().bgSound = soundMap[SOUND_FOLDER_PATHS.AMBIENT].nightElf;
+    Engine.getGameStateSystem().loseSound = soundMap[SOUND_FOLDER_PATHS.AMBIENT].defeated;
 
     const border = new Border(imageMap[FOLDER_PATHS.UI].gameBorder, imageMap[FOLDER_PATHS.UI].gameBorder, CANVAS.width, CANVAS.height,25, 27);
     Engine.setBorder(border);
@@ -130,6 +132,7 @@ export const initWorld = (): void => {
 
 export const resetGame = (): void => {
     Engine.getMenu().optionSelected = -1;
+    Engine.getLvlSystem().reset();
     initEntities();
     Engine.getBase().hp = new Hp(350, 50, 55, 15, 100);
     Engine.setMoney(200);

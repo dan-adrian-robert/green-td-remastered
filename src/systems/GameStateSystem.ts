@@ -62,10 +62,9 @@ export class GameStateSystem {
 			this.bgSound.volume = 0.8;
 			this.loseSound.volume = 0.8;
 
-			if (this.isGameStarted()) {
+			if (this.isGameStarted() && this.bgSound.paused) {
 				this.bgSound.play();
-			}
-			else if (this.isGameOver()) {
+			} else if (this.isGameOver() && this.loseSound.paused) {
 				this.loseSound.play();
 			}
 		} else {

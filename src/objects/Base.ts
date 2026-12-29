@@ -16,7 +16,6 @@ export class Base extends Sprite {
         this.render();
         this.renderHp();
         this.checkHp();
-        this.hp.render();
     }
 
     render(): void {
@@ -30,8 +29,6 @@ export class Base extends Sprite {
     }
 
    checkHp(): void {
-        if (this.hp.value <= 0 ) {
-            Engine.getGameStateSystem().loseGame();
-        }
+        // loseGame() is handled by collideEnemiesBase()
     }
 }

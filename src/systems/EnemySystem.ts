@@ -5,7 +5,14 @@ import {ACTIVE_EFFECTS, BULLET_EFFECT} from "../types/types";
 
 export class EnemySystem {
     collideWithCheckPoint(map: GameMap, enemy: Enemy) {
+        if (enemy.currentCp >= map.checkPoints.length) {
+            return;
+        }
+
         const cp = map.getCp(enemy.currentCp);
+        if (!cp) {
+            return;
+        }
 
         if (Math.abs(enemy.px - cp.x) < enemy.sizeX &&
             Math.abs(enemy.py - cp.y) < enemy.sizeY ) {

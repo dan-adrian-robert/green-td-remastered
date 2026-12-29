@@ -4,6 +4,7 @@ import {MousePosition, TRAP_TYPE, UI_SOUNDS} from "../types/types";
 import {Sprite} from "../objects/Sprite";
 import {SOUND_FOLDER_PATHS} from "../types/SoundTypes";
 import {TrapTypes} from "../config/Traps";
+import {FOLDER_PATHS} from "../types/imageTypes";
 
 export class PlaceTrap extends Sprite {
 	buildMenuImage: any;
@@ -53,26 +54,11 @@ export class PlaceTrap extends Sprite {
 			{pozX: 0, pozY: 0, value: 0}
 		];
 
-		// the mine trap image
-		const explosion = new Image(this.imagePozList[0].sx, this.imagePozList[0].sy);
-		explosion.src = "images/traps/mine.png";
-
-		// the fire trap image
-		const fire = new Image(this.imagePozList[1].sx, this.imagePozList[1].sy);
-		fire.src = "images/traps/fire.png";
-
-		// the ice spikes trap image
-		const iceSpikes = new Image(this.imagePozList[2].sx, this.imagePozList[2].sy);
-		iceSpikes.src = "images/traps/ice_spikes.png";
-
-		// the poison trap image
-		const poison = new Image(this.imagePozList[3].sx, this.imagePozList[3].sy);
-		poison.src = "images/traps/poison.png";
-
-		this.imagePozList[0].image = explosion;
-		this.imagePozList[1].image = fire;
-		this.imagePozList[2].image = iceSpikes;
-		this.imagePozList[3].image = poison;
+		const trapImages = Engine.getImageMap()[FOLDER_PATHS.TRAPS];
+		this.imagePozList[0].image = trapImages.mine;
+		this.imagePozList[1].image = trapImages.fire;
+		this.imagePozList[2].image = trapImages.iceSpikes;
+		this.imagePozList[3].image = trapImages.poison;
 		this.imagePozList[0].type = TRAP_TYPE.MINE;
 		this.imagePozList[1].type = TRAP_TYPE.FIRE;
 		this.imagePozList[2].type = TRAP_TYPE.ICE_SPIKE;

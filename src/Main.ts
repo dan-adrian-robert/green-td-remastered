@@ -1,7 +1,7 @@
 import {FPS} from "./config/Globals";
 import {Engine} from "./Engine.";
 import {renderLevel, renderMoney, renderObjectList} from "./utils/Render";
-import {collideBulletsEnemies, collideEnemiesBase, eraseEnemies} from "./utils/UserActions";
+import {collideBulletsEnemies, collideAlliesEnemies, collideTrapsEnemies, collideEnemiesBase, checkIfAllyOnFinalCp, eraseEnemies, eraseAllies, eraseTraps} from "./utils/UserActions";
 
 export const gameLoop = (): void => {
 
@@ -40,14 +40,15 @@ const runGamePlayLoop = (): void => {
     Engine.clearCanvas();
 
     collideBulletsEnemies();
-    // collideAlliesEnemies();
+    collideAlliesEnemies();
     collideEnemiesBase();
-    // collideTrapsEnemies();
-    // checkIfAllyOnFinalCp();
+    collideTrapsEnemies();
+    checkIfAllyOnFinalCp();
     eraseEnemies();
-    // eraseAllies();
-    // eraseTraps();
+    eraseAllies();
+    eraseTraps();
     // Engine.getGameState().applySoundLogic();
+    Engine.getGameStateSystem().applySoundLogic();
 
     Engine.getBorder().renderInGame();
     //Game Canvas____________________________________
@@ -64,10 +65,18 @@ const runGamePlayLoop = (): void => {
 
     //Logic___________________________________________
     // trapObject.applyLogic(Engine.getTrapList());
+    Engine.getTrapList().forEach((trap) => { trap.updateSprite(); trap.render(); });
 
     Engine.getEnemySystem().applyLogic(Engine.getEnemyList(), Engine.getMap());
 
     // allyObject.applyLogic(Engine.getAllyList(), Engine.getMap());
+    Engine.getAllyList().forEach((ally) => {
+        ally.collideWithCheckPoint(Engine.getMap());
+        ally.changeSpriteDir(ally.dir);
+        ally.move();
+        ally.updateSprite();
+        ally.render();
+    });
     Engine.getTowerSystem().applyLogic(Engine.getTowerList(), Engine.getEnemyList());
     Engine.getBulletSystem().applyLogic(Engine.getBulletList());
     Engine.getBase().applyLogic();
@@ -100,10 +109,11 @@ const runGamePlayLoop = (): void => {
     //
     // //Spell___________________________________________
     // Engine.getSpell().applyLogic(Engine.getGameState().placeSpell);
+    Engine.getSpell().applyLogic(Engine.getGameStateSystem().placeSpell);
     // //________________________________________________|
     //
     // //Remove the bullets if they are outside the canvas
-    // Engine.setBulletList(bulletObject.removeBullets(Engine.getBulletList(), Engine.getCanvas().width, Engine.getCanvas().height))
+    Engine.setBulletList(Engine.getBulletSystem().removeBullets(Engine.getBulletList(), Engine.getCanvas().width, Engine.getCanvas().height));
     Engine.getSound().render();
 }
 

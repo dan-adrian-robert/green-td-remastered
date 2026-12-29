@@ -60,7 +60,6 @@ export const getTowerImage = (towerType: TOWER_TYPE): any => {
         case TOWER_TYPE.BOULDER:
             return Engine.getImageMap()[FOLDER_PATHS.TOWERS].boulderTower;
         default:
-            console.log('[ERROR] while getting tower type');
-            return Engine.getImageMap()[FOLDER_PATHS.TOWERS].fireTower;
+            throw new Error(`[getTowerImage] unknown tower type: ${towerType}`);
     }
 }

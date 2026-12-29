@@ -239,10 +239,25 @@ export const buildImageMap= () : GAME_ASSET_FORMAT => {
     const kamikaze = new Image(allyX, allyY);
     kamikaze.src = IMAGE_MAP.ALLY.kamikaze;
 
+    const kamikazeMenuIcon = new Image();
+    kamikazeMenuIcon.src = IMAGE_MAP.ALLY.kamikazeMenuIcon;
+
+    const trapFire = new Image();
+    trapFire.src = IMAGE_MAP.TRAPS.fire;
+
+    const trapIceSpikes = new Image();
+    trapIceSpikes.src = IMAGE_MAP.TRAPS.iceSpikes;
+
+    const trapMine = new Image();
+    trapMine.src = IMAGE_MAP.TRAPS.mine;
+
+    const trapPoison = new Image();
+    trapPoison.src = IMAGE_MAP.TRAPS.poison;
+
     const result: GAME_ASSET_FORMAT = {
         [FOLDER_PATHS.ALLY]: {
             kamikaze,
-            kamikazeMenuIcon: {}
+            kamikazeMenuIcon
         },
         [FOLDER_PATHS.BUILDINGS]: {
             base,
@@ -293,10 +308,10 @@ export const buildImageMap= () : GAME_ASSET_FORMAT => {
             towersV1,
         },
         [FOLDER_PATHS.TRAPS]: {
-            fire: {},
-            iceSpikes: {},
-            mine: {},
-            poison: {},
+            fire: trapFire,
+            iceSpikes: trapIceSpikes,
+            mine: trapMine,
+            poison: trapPoison,
         },
         [FOLDER_PATHS.UI]: {
             border,

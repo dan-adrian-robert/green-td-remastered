@@ -1,6 +1,4 @@
-import {Border} from "../objects/Border";
 import {Engine} from "../Engine.";
-import { FOLDER_PATHS } from "../types/imageTypes";
 import {MousePosition} from "../types/types";
 import {Enemy} from "../objects/Enemy";
 
@@ -73,9 +71,8 @@ export const collideAlliesEnemies = () => {
  }
 
 export const collideTrapsEnemies = () => {
-	/*
-const listEnemy: Enemy[] = Engine.getEnemyList();
-const listTraps = Engine.getAllyList();
+	const listEnemy: Enemy[] = Engine.getEnemyList();
+	const listTraps = Engine.getTrapList();
 
     for (let i = 0; i < listEnemy.length; i++) {
         for (let j = 0; j < listTraps.length; j++) {
@@ -88,28 +85,30 @@ const listTraps = Engine.getAllyList();
             const rx = (listEnemy[i].sizeX + listTraps[j].sizeX - 80) / 2;
             const ry = (listEnemy[i].sizeY + listTraps[j].sizeY - 20) / 2;
 
-
-            if (listTraps[j].enemies.includes(i + listEnemy[i].enemyType) === false &&
+            if (listTraps[j].enemies.includes(listEnemy[i]) === false &&
                          listTraps[j].enemies.length < listTraps[j].numberOfEnemies) {
                  //collision happens
                 if(Math.abs(ex - bx) < rx &&
                    Math.abs(ey - by) < ry) {
-                        listEnemy[i].debuffs.push({"effect": listTraps[j].effect,
-                                                    "effect_duration": listTraps[j].effectDuration,
-                                                    "dmg": listTraps[j].damage,
-                                                })
-                     listTraps[j].enemies.push(i + listEnemy[i].enemyType);
+                        listEnemy[i].addEffect({
+                            effect: listTraps[j].effect,
+                            duration: listTraps[j].effectDuration,
+                            damage: listTraps[j].damage,
+                        });
+                     listTraps[j].enemies.push(listEnemy[i]);
                 }
             }
 		}
 	}
-	*/
 }
 
 export const checkIfAllyOnFinalCp = (): void => {
 	const listAlly = Engine.getAllyList();
+	const checkPoints = Engine.getMap().checkPoints;
+	const finalCp = checkPoints[checkPoints.length - 1];
 	for (let i = listAlly.length - 1; i >= 0; i--) {
-		if (listAlly[i].px < 20) {
+		if (Math.abs(listAlly[i].px - finalCp.x) < listAlly[i].sizeX &&
+			Math.abs(listAlly[i].py - finalCp.y) < listAlly[i].sizeY) {
 			listAlly.splice(i, 1);
 		}
 	}
@@ -176,45 +175,4 @@ export const collideEnemiesBase = () => {
 		Engine.getGameStateSystem().loseGame();
 	}
 };
-
-
-export const initGame = () => {
-	const border: Border = new Border(
-		Engine.getImageMap()[FOLDER_PATHS.UI].border,
-		Engine.getImageMap()[FOLDER_PATHS.UI].border,
-		500, 500,25,27);
-
-	Engine.setBorder(border);
-	// const borderMenu = new Image(100, 100);
-	// borderMenu.src = "images/ui/menuBorder.png";
-	//
-	// Engine.draw(boder.borderMenu, 1,2,15,15,15,15,15,15);
-	//
-	//
-	//
-
-	const imageMap = Engine.getImageMap();
-	console.log(imageMap);
-
-	// Engine.setBorder( new Border(imageMap.ui.menuBorder, imageMap.ui.border, 500, 500,25,27))
-
-	// Engine.setMenu(new Menu("images/ui/menu.png", 999, 712,
-	// 				"images/ui/option.png", 300, 90,
-	// 				"images/ui/border.png", 230, 190,
-	// 				"images/ui/gameoVER.png", 640, 419));
-	// Engine.setSound(new Sound("images/sound/sound.png", "images/sound/noSound.png", 30, 30, 30, 25, 30, 30));
-	// Engine.setSpell(new Spell("images/spells/aoe.png", 550, 550,
-	// 	"images/spells/thunder.png", 228, 215,
-	// 	150, 150,
-	// 	150, 150,
-	// 	76, 215,
-	// 	75, 150,
-	// 	300, 200,'sound/spells/thunder.wav'));
-	//
-	// Engine.setGameState(new GameStateSystem());
-	//
-	// initEntities();
-	// initWorld();
-	// Engine.setLevel(new Level(1, "Easy", 10, ['footman', 'grunt'], 1, 0));
-}
 

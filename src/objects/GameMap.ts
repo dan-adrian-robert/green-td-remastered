@@ -34,7 +34,6 @@ export class GameMap {
 	}
 
 	getCp(index: number): CheckPoint {
-		//TODO add check for index out of bounds
 		return this.checkPoints[index];
 	}
 }

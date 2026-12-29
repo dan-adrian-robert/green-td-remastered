@@ -45,8 +45,7 @@ export class Spell {
                 soundType: SPELL_SOUNDS) {
         //------------AOE--------------|
         //image
-        this.aoeImage = new Image(image_aoe_width, image_aoe_height);
-        this.aoeImage.src = image_aoe_src;
+        this.aoeImage = image_aoe_src;
 
         //Sprite size
         this.aoew = image_aoe_width;
@@ -63,8 +62,7 @@ export class Spell {
 
         //------------Spell--------------|
         //image
-        this.spell = new Image(image_spl_width, image_spl_height);
-        this.spell.src = image_spl_src;
+        this.spell = image_spl_src;
 
         //sprite size
         this.splw = splSpriteX;
@@ -162,6 +160,7 @@ export class Spell {
 
     getEnemiesInRange() {
         const listEnemy = Engine.getEnemyList();
+        const r = this.aoeSizeY / 2;
         for (let i = 0; i < listEnemy.length; i++ ) {
             const ex = listEnemy[i].px + listEnemy[i].sizeX / 2;
             const ey = listEnemy[i].py + listEnemy[i].sizeY / 2;
@@ -169,10 +168,9 @@ export class Spell {
             const x = ex - this.aoePozX + this.aoeSizeX / 2;
             const y = ey - this.aoePozY + this.aoeSizeY / 2;
 
-            if(x * x + y * y <=  this.aoeSizeY * this.aoeSizeY * this.aoeSizeY * this.aoeSizeY / 4) {
+            if(x * x + y * y <= r * r) {
                 listEnemy[i].hp.value -= 25;
             }
         }
-        Engine.decreaseMoney(35);
     }
 }

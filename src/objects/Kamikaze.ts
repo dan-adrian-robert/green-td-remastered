@@ -17,10 +17,9 @@ export class Kamikaze extends Sprite {
     smallImage: any;
 
     constructor(startX: number, startY: number, direction: any, indexCp: number) {
-        const image = Engine.getImageMap()[FOLDER_PATHS.ALLY];
-        console.log(image);
+        const image = Engine.getImageMap()[FOLDER_PATHS.ALLY].kamikaze;
         super(image,0, 0, ALLY.spriteWidth,ALLY.spriteHeight,startX, startY, ALLY.sizeX, ALLY.sizeY);
-        this.smallImage = Engine.getImageMap()[FOLDER_PATHS.ALLY];
+        this.smallImage = Engine.getImageMap()[FOLDER_PATHS.ALLY].kamikazeMenuIcon;
         this.dir = direction;
         this.speed = ALLY['speed'];
         this.damage = ALLY['damage'];
@@ -58,7 +57,7 @@ export class Kamikaze extends Sprite {
     }
 
     collideWithCheckPoint(map: any): void {
-        //TODO add check for index out of bounds
+        if (this.currentCp >= map.checkPoints.length) return;
         const cp = map.getCp(this.currentCp);
 
         if (Math.abs(this.px - cp.x) < this.sizeX &&
@@ -94,7 +93,7 @@ export class Kamikaze extends Sprite {
         if (this.ticks > this.maxTicks) {
             this.ticks = 0;
             this.spx += this.spSizeX;
-            this.spy %= this.image.width;
+            this.spx %= this.image.width;
         }
     }
 
